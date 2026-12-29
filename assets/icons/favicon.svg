@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#83e1ff"/><stop offset="1" stop-color="#fff0bc"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe96a"/><stop offset="1" stop-color="#ffb13c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sky)"/>
+  <circle cx="11" cy="12" r="6" fill="#fff" opacity=".8"/>
+  <g stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round">
+    <path d="M32 5v5M15 12l4 4M49 12l-4 4M6 31h5M53 31h-5M15 48l4-4M49 48l-4-4"/>
+  </g>
+  <circle cx="32" cy="32" r="19" fill="url(#sun)" stroke="#173b62" stroke-width="2.8"/>
+  <path d="M16 25q16-10 32 0" fill="none" stroke="#173b62" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="24.5" cy="23.5" r="5.2" fill="#a6f1ff" stroke="#173b62" stroke-width="2"/>
+  <circle cx="39.5" cy="23.5" r="5.2" fill="#a6f1ff" stroke="#173b62" stroke-width="2"/>
+  <path d="M29 23.5q3-3 6 0" fill="none" stroke="#173b62" stroke-width="1.8"/>
+  <circle cx="26" cy="33" r="5" fill="#fff" stroke="#173b62" stroke-width="1.8"/>
+  <circle cx="38" cy="33" r="5" fill="#fff" stroke="#173b62" stroke-width="1.8"/>
+  <circle cx="26.6" cy="34" r="2.7" fill="#173b62"/><circle cx="38.6" cy="34" r="2.7" fill="#173b62"/>
+  <ellipse cx="20.5" cy="39" rx="3" ry="1.8" fill="#ff8b7b"/><ellipse cx="43.5" cy="39" rx="3" ry="1.8" fill="#ff8b7b"/>
+  <path d="M27 39.5q5 6 10 0q-2.5 7-5 7q-2.5 0-5-7z" fill="#173b62"/>
+  <path d="M28.5 47q3.5 10 7 0z" fill="#2fcdb5" stroke="#173b62" stroke-width="1.4"/>
+</svg>

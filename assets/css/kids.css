@@ -1,0 +1,2300 @@
+/* ============================================================
+   《中國歷史知多少：時空文物修復師》兒童版 v1.2.0
+   明亮天空、圓潤貼紙、粗描邊與立體按鈕；保留原版所有功能與無障礙標示。
+   本檔只負責視覺，載入順序在 app.css 之後。
+   ============================================================ */
+
+body.kids-edition {
+  --ink: #173b62;
+  --ink-2: #2e5374;
+  --muted: #52718c;
+  --muted-2: #6f879d;
+  --gold: #ffbf3f;
+  --gold-bright: #ffe36d;
+  --gold-deep: #ffa62e;
+  --gold-dark: #b95300;
+  --gold-soft: #fff0bd;
+  --coral: #ff6b6b;
+  --teal: #18a9a0;
+  --teal-2: #35c6b7;
+  --green: #20b58b;
+  --paper: #fff9e8;
+  --cream: #fff9ec;
+  --white: #ffffff;
+  --line: #ffd795;
+  --line-strong: #ffbe61;
+  --font: "Microsoft JhengHei", "Microsoft JhengHei UI", "PingFang HK", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  background: #d9f4ff;
+  color: var(--ink);
+}
+
+body.kids-edition::before {
+  background:
+    radial-gradient(520px 420px at 14% 8%, #fff5b7 0%, transparent 66%),
+    radial-gradient(620px 500px at 92% 88%, #a9f1e5 0%, transparent 68%),
+    linear-gradient(145deg, #dff8ff, #fff3cf);
+}
+
+body.kids-edition::after {
+  background: none;
+}
+
+body.kids-edition #app.app {
+  background: #fff8e6;
+  scrollbar-color: rgba(255, 166, 46, .58) transparent;
+  box-shadow: 0 0 0 1px rgba(23, 59, 98, .08);
+}
+
+body.kids-edition #app.app::-webkit-scrollbar-thumb {
+  background: rgba(255, 166, 46, .55);
+  border-radius: 999px;
+}
+
+@media (min-width: 640px) {
+  body.kids-edition #app.app {
+    border-radius: 38px;
+    border: 5px solid #fff;
+    box-shadow: 0 24px 0 rgba(46, 145, 186, .16), 0 46px 90px rgba(28, 92, 126, .32);
+  }
+}
+
+body.kids-edition :focus-visible {
+  outline: 3px solid #173b62;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* 標題是程式化焦點目標，不畫成按鈕外框。 */
+body.kids-edition h1[tabindex="-1"]:focus,
+body.kids-edition h2[tabindex="-1"]:focus,
+body.kids-edition h1:focus-visible,
+body.kids-edition h2:focus-visible {
+  outline: none;
+}
+
+body.kids-edition ::selection {
+  background: #ffe36d;
+  color: #173b62;
+}
+
+body.kids-edition .icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.2;
+}
+
+/* ---------- 主題底色 ---------- */
+body.kids-edition .view.theme-light {
+  --fg: #173b62;
+  --fg-soft: #4c6b86;
+  --surface: #ffffff;
+  --surface-line: #ffd591;
+  --gold-text: #b95300;
+  color: #173b62;
+  background-color: #fff8e8;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .20) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(87, 195, 240, .17) 2px, transparent 2.6px),
+    radial-gradient(circle at 100% 0%, #fff0a6 0, transparent 38%),
+    radial-gradient(circle at 0% 100%, #d7f7ff 0, transparent 42%),
+    linear-gradient(180deg, #fffaf0 0%, #fff2d4 100%);
+  background-size: 42px 42px, 64px 64px, auto, auto, auto;
+  background-position: 0 0, 18px 20px, 0 0, 0 0, 0 0;
+}
+
+body.kids-edition .view.theme-dark {
+  --fg: #173b62;
+  --fg-soft: #456b8d;
+  --surface: rgba(255, 255, 255, .92);
+  --surface-line: #ffd591;
+  --gold-text: #b95300;
+  color: #173b62;
+  background-color: #d4f5ff;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .22) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(87, 195, 240, .20) 2px, transparent 2.6px),
+    radial-gradient(circle at 88% 6%, #fff7b0 0, transparent 30%),
+    linear-gradient(180deg, #83dfff 0%, #c9f5ff 36%, #fff4cf 100%);
+  background-size: 42px 42px, 64px 64px, auto, auto;
+  background-position: 0 0, 18px 20px, 0 0, 0 0;
+}
+
+body.kids-edition .view.home-view {
+  background-color: #a8efff;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .23) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(67, 170, 222, .18) 2px, transparent 2.6px),
+    radial-gradient(ellipse 150px 54px at 15% 12%, rgba(255, 255, 255, .92) 0 99%, transparent 100%),
+    radial-gradient(ellipse 110px 40px at 86% 8%, rgba(255, 255, 255, .86) 0 99%, transparent 100%),
+    radial-gradient(circle at 82% 24%, #fff9ae 0 46px, rgba(255, 249, 174, .28) 47px 64px, transparent 65px),
+    linear-gradient(180deg, #76dcff 0%, #b5f0ff 35%, #fff4cd 82%, #fff2c4 100%);
+  background-size: 42px 42px, 64px 64px, auto, auto, auto, auto;
+  background-position: 0 0, 18px 20px, 0 0, 0 0, 0 0, 0 0;
+}
+
+body.kids-edition .view.repair-view {
+  background-color: #b9f4ff;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .22) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(64, 165, 217, .19) 2px, transparent 2.6px),
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .75) 0 20px, transparent 21px),
+    radial-gradient(circle at 88% 5%, rgba(255, 245, 150, .8) 0 34px, transparent 35px),
+    radial-gradient(circle at 92% 55%, rgba(255, 255, 255, .34) 0 46px, transparent 47px),
+    linear-gradient(180deg, #8be4ff 0%, #cdf6ff 30%, #fff4cf 65%, #fff1c4 100%);
+  background-size: 42px 42px, 64px 64px, auto, auto, auto, auto;
+  background-position: 0 0, 18px 20px, 0 0, 0 0, 0 0, 0 0;
+}
+
+body.kids-edition .view.passport-view {
+  background-color: #8ee5ff;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .22) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(64, 165, 217, .20) 2px, transparent 2.6px),
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, .6) 0 24px, transparent 25px),
+    radial-gradient(circle at 88% 8%, #fff3a2 0 44px, transparent 45px),
+    linear-gradient(180deg, #58ccf4 0%, #a8edff 34%, #fff3cf 78%, #fff1c4 100%);
+  background-size: 42px 42px, 64px 64px, auto, auto, auto;
+  background-position: 0 0, 18px 20px, 0 0, 0 0, 0 0;
+}
+
+body.kids-edition .view.timeline-view,
+body.kids-edition .view.studio-view,
+body.kids-edition .view.quiz-view,
+body.kids-edition .view.codex-view {
+  background-color: #fff7e3;
+  background-image:
+    radial-gradient(circle, rgba(255, 183, 77, .16) 2px, transparent 2.6px),
+    radial-gradient(circle at 100% 0%, #fff0a3 0, transparent 36%),
+    linear-gradient(180deg, #fffaf0 0%, #fff0cc 100%);
+  background-size: 38px 38px, auto, auto;
+}
+
+body.kids-edition .skip-link {
+  background: #ffe36d;
+  color: #173b62;
+  border: 2.5px solid #173b62;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* ---------- 品牌列與頂部導覽 ---------- */
+body.kids-edition .app-bar {
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 9px;
+}
+
+body.kids-edition .brand {
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 2.5px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+  color: #173b62;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .seal {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #173b62;
+  border-radius: 50% 50% 46% 46%;
+  background: linear-gradient(135deg, #ff9182, #ff5f8a);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 rgba(130, 26, 48, .16);
+  transform: rotate(-5deg);
+}
+
+body.kids-edition .theme-light .seal,
+body.kids-edition .theme-dark .seal {
+  color: #fff;
+  border-color: #173b62;
+  background: linear-gradient(135deg, #ff9182, #ff5f8a);
+}
+
+body.kids-edition .edition-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px 2px;
+  border: 1.5px solid #173b62;
+  border-radius: 999px;
+  background: #ffe05a;
+  color: #5b3300;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+body.kids-edition .view .avatar-btn {
+  width: 40px;
+  height: 40px;
+  border: 2.5px solid #173b62;
+  background: linear-gradient(135deg, #ffe56f, #ffb13c);
+  color: #173b62;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .flow-bar {
+  gap: 9px;
+  min-height: 58px;
+  padding: calc(13px + env(safe-area-inset-top, 0px)) 18px 0;
+}
+
+body.kids-edition .view .icon-button {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border: 2.5px solid #173b62;
+  color: #173b62;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .view .icon-button .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.8;
+}
+
+body.kids-edition .view .flow-title,
+body.kids-edition .view.theme-dark .flow-title,
+body.kids-edition .view.theme-light .flow-title {
+  color: #173b62;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+body.kids-edition .view .flow-pill,
+body.kids-edition .view.theme-dark .flow-pill,
+body.kids-edition .view.theme-light .flow-pill {
+  padding: 6px 11px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #ffe05a;
+  color: #5b3300;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .flow-pill .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+
+/* ---------- 按鈕 ---------- */
+body.kids-edition .btn {
+  gap: 8px;
+  min-height: 58px;
+  padding: 0 22px;
+  border: 2.5px solid #173b62;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 5px 0 #173b62;
+  transition: transform .12s ease, box-shadow .12s ease, filter .15s ease, background .15s ease;
+}
+
+body.kids-edition .btn-gold {
+  background: linear-gradient(180deg, #ffe56a 0%, #ffbb3c 100%);
+  color: #3e2c00;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .btn-gold:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .btn-gold:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #173b62;
+}
+
+body.kids-edition .btn[disabled] {
+  opacity: 1;
+  background: #e5ecf3;
+  color: #8d9caf;
+  border-color: #a7b5c7;
+  box-shadow: 0 5px 0 #a7b5c7;
+  filter: saturate(.75);
+  transform: none;
+}
+
+body.kids-edition .btn-outline {
+  background: #fff;
+  border: 2.5px solid #173b62;
+  color: #173b62;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .btn-ghost {
+  background: #eaf7ff;
+  border: 2px solid #173b62;
+  color: #173b62;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .btn-danger {
+  background: linear-gradient(180deg, #ff8b91, #ff607c);
+  color: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .text-button {
+  padding: 7px 12px;
+  border: 1.5px solid #f1b44f;
+  border-radius: 999px;
+  background: #fff3c4;
+  color: #b95300;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+body.kids-edition .view.theme-dark .text-button {
+  color: #b95300;
+  background: #fff0b0;
+  border-color: #e8a43a;
+}
+
+body.kids-edition .text-link {
+  gap: 6px;
+  padding: 6px;
+  color: #396b93;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+body.kids-edition .view.theme-dark .text-link {
+  color: #345a7e;
+}
+
+/* ---------- 底部導覽：白色貼紙 Dock ---------- */
+body.kids-edition .view .tabbar {
+  gap: 6px;
+  min-height: 68px;
+  padding: 6px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, .96);
+  border-top: 2px dashed #ffc766;
+  box-shadow: 0 -6px 18px rgba(55, 125, 160, .10);
+}
+
+body.kids-edition .view .tabbar .tab {
+  width: 100px;
+  height: 54px;
+  gap: 3px;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  color: #7d90a5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  transition: transform .16s ease, background .16s ease, color .16s ease;
+}
+
+body.kids-edition .view .tabbar .tab .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.1;
+}
+
+body.kids-edition .view .tabbar .tab.is-active {
+  background: #ffe05a;
+  border-color: #173b62;
+  color: #173b62;
+  box-shadow: 0 3px 0 #173b62;
+  transform: translateY(-3px);
+}
+
+/* ---------- 首頁 ---------- */
+body.kids-edition .home-hero {
+  padding: 0 20px;
+}
+
+body.kids-edition .home-ring {
+  width: 202px;
+  height: 202px;
+  margin: 0 0 -5px;
+}
+
+body.kids-edition .home-ring svg {
+  inset: 0;
+  filter: drop-shadow(0 8px 0 rgba(255, 255, 255, .7)) drop-shadow(0 14px 16px rgba(30, 108, 151, .22));
+  animation: kids-float 3.8s ease-in-out infinite;
+}
+
+@keyframes kids-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+body.kids-edition .home-hero .eyebrow {
+  margin-top: 0;
+  padding: 6px 14px 5px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+  color: #b95300;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .home-hero h1 {
+  margin-top: 9px;
+  color: #173b62;
+  font-size: 41px;
+  line-height: 1.16;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-shadow: 0 3px 0 #fff, 0 7px 0 rgba(23, 59, 98, .12);
+}
+
+body.kids-edition .home-sub {
+  margin-top: 11px;
+  padding: 5px 17px 4px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #fff2a8;
+  color: #d64a3c;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  box-shadow: 0 3px 0 #173b62;
+  box-decoration-break: clone;
+}
+
+body.kids-edition .home-tag {
+  margin-top: 11px;
+  color: #315d82;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  line-height: 1.6;
+}
+
+body.kids-edition .home-bottom {
+  padding: 12px 20px 15px;
+}
+
+body.kids-edition .progress-card {
+  margin-bottom: 14px;
+  padding: 14px 16px 13px;
+  border: 2.5px solid #173b62;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .progress-top {
+  align-items: center;
+  color: #173b62;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+body.kids-edition .progress-top b {
+  color: #e75545;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+body.kids-edition .progress-den {
+  color: #56748f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.kids-edition .progress-segs {
+  gap: 6px;
+  margin: 10px 0 9px;
+}
+
+body.kids-edition .progress-segs span {
+  height: 11px;
+  border: 1.5px solid #b9d8ea;
+  border-radius: 999px;
+  background: #eef8fd;
+}
+
+body.kids-edition .theme-light .progress-segs span,
+body.kids-edition .progress-card .progress-segs span {
+  background: #eaf5fb;
+  border: 1.5px solid #b9d8ea;
+}
+
+body.kids-edition .progress-segs span.is-on,
+body.kids-edition .theme-light .progress-segs span.is-on,
+body.kids-edition .progress-card .progress-segs span.is-on {
+  background: linear-gradient(90deg, #ffe05a, #ffa63d);
+  border-color: #173b62;
+}
+
+body.kids-edition .progress-card p {
+  color: #4f708e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+body.kids-edition .home-bottom .btn {
+  min-height: 56px;
+}
+
+/* ---------- 文明時光軸 ---------- */
+body.kids-edition .page-head {
+  padding: 10px 22px 0;
+}
+
+body.kids-edition .page-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px 4px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #ffe05a;
+  color: #5b3300;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .page-head h1 {
+  margin-top: 12px;
+  color: #173b62;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-shadow: 0 3px 0 #fff;
+}
+
+body.kids-edition .page-head .sub {
+  margin-top: 8px;
+  color: #4a6d8d;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+body.kids-edition .era-list {
+  gap: 13px;
+  margin-top: 18px;
+  padding: 0 18px;
+}
+
+body.kids-edition .era-list:before {
+  left: 54px;
+  top: 24px;
+  bottom: 24px;
+  border-left: 4px dotted #ffbe5c;
+}
+
+body.kids-edition .era-card {
+  gap: 12px;
+  padding: 12px 13px;
+  border: 2.5px solid #173b62;
+  border-radius: 25px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+
+body.kids-edition .era-card:not(.is-locked):hover {
+  border-color: #173b62;
+  box-shadow: 0 6px 0 #173b62;
+  transform: translateY(-1px);
+}
+
+body.kids-edition .era-card.is-current {
+  border-color: #173b62;
+  background: linear-gradient(135deg, #3dc9f3 0%, #1ea3e6 100%);
+  color: #fff;
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .era-card.is-locked {
+  opacity: .78;
+  background: #fffdf5;
+}
+
+body.kids-edition .stamp {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  border: 2.5px solid #173b62;
+  border-radius: 50%;
+  background: #ffe6d5;
+  color: #c4462c;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 rgba(23, 59, 98, .10);
+}
+
+body.kids-edition .era-list li:nth-child(2) .stamp { background: #d9f9f0; color: #0d8575; }
+body.kids-edition .era-list li:nth-child(3) .stamp { background: #ffecb8; color: #a55b00; }
+body.kids-edition .era-list li:nth-child(4) .stamp { background: #e9e0ff; color: #694abb; }
+body.kids-edition .era-list li:nth-child(5) .stamp { background: #ffe0ea; color: #bd3b62; }
+
+body.kids-edition .era-card.is-current .stamp {
+  border-color: #173b62;
+  background: linear-gradient(135deg, #fff09a, #ffc84a);
+  color: #173b62;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .era-card.is-completed .stamp {
+  border-color: #173b62;
+  background: #34d4b0;
+  color: #173b62;
+  box-shadow: inset 0 -3px 0 rgba(23, 59, 98, .16);
+}
+
+body.kids-edition .era-name {
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: #173b62;
+}
+
+body.kids-edition .era-card.is-current .era-name {
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(12, 92, 140, .25);
+}
+
+body.kids-edition .era-sub {
+  gap: 5px 7px;
+  color: #5d7991;
+  font-size: 11.8px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+body.kids-edition .era-card.is-current .era-sub {
+  color: #f3fbff;
+}
+
+body.kids-edition .hk-tag {
+  padding: 2px 8px;
+  border: 1.5px dashed #56b8a7;
+  background: #e3f9f2;
+  color: #0c7666;
+  font-size: 9.6px;
+  font-weight: 800;
+}
+
+body.kids-edition .era-card.is-current .hk-tag {
+  border-color: #173b62;
+  background: #fff2a8;
+  color: #6b3f00;
+}
+
+body.kids-edition .era-state {
+  gap: 4px;
+  color: #6f869d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+body.kids-edition .era-state.is-locked { color: #7a8da3; }
+body.kids-edition .era-state.is-done { color: #0e8b73; }
+
+body.kids-edition .era-pill {
+  gap: 4px;
+  padding: 7px 10px;
+  border: 2px solid #173b62;
+  background: #ffe05a;
+  color: #173b62;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #173b62;
+}
+
+body.kids-edition .timeline-hint {
+  justify-content: center;
+  margin: 15px 24px 22px;
+  padding: 9px 12px;
+  border: 2px dashed #ffc15d;
+  border-radius: 16px;
+  background: #fff;
+  color: #806038;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+}
+
+body.kids-edition .timeline-hint:before { display: none; }
+
+/* ---------- 修復台 ---------- */
+body.kids-edition .studio-page { padding-bottom: 26px; }
+
+body.kids-edition .studio-hero {
+  gap: 16px;
+  margin: 18px 21px 0;
+  padding: 19px;
+  border: 2.5px solid #173b62;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffe875 0%, #ffb545 100%);
+  color: #173b62;
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .studio-stamp {
+  width: 68px;
+  height: 68px;
+  border: 2.5px solid #173b62;
+  border-radius: 50%;
+  background: #fff;
+  color: #e75545;
+  font-size: 34px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .studio-hero-text .eyebrow {
+  color: #754700;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+body.kids-edition .studio-hero-text h2 {
+  margin: 4px 0 5px;
+  color: #173b62;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+body.kids-edition .studio-hero-text p:last-child {
+  color: #5b430c;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+body.kids-edition .studio-steps {
+  gap: 12px;
+  margin: 17px 21px 0;
+}
+
+body.kids-edition .studio-step {
+  gap: 12px;
+  padding: 13px 14px;
+  border: 2.5px solid #173b62;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .studio-step.is-active {
+  border-color: #173b62;
+  background: #fff8d0;
+  box-shadow: 0 4px 0 #ffb23e;
+}
+
+body.kids-edition .step-dot {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #173b62;
+  border-radius: 50%;
+  background: #eaf5fd;
+  color: #376891;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+body.kids-edition .studio-step.is-done .step-dot {
+  border-color: #173b62;
+  background: #37d4b0;
+  color: #173b62;
+}
+
+body.kids-edition .step-title {
+  color: #173b62;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+body.kids-edition .step-desc {
+  color: #5e7b94;
+  font-size: 11.2px;
+}
+
+body.kids-edition .step-state {
+  color: #637d96;
+  font-size: 11.2px;
+  font-weight: 800;
+}
+
+body.kids-edition .studio-step.is-done .step-state { color: #0e8a72; }
+body.kids-edition .studio-step.is-active .step-state { color: #b15300; }
+
+body.kids-edition .studio-tip {
+  margin: 15px 21px 14px;
+  padding: 11px 13px;
+  border: 2px dashed #ffbd55;
+  border-radius: 18px;
+  background: #fffdf5;
+  color: #6a563a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.kids-edition .studio-tip .icon { color: #dd8b12; }
+
+body.kids-edition .studio-page > .btn {
+  width: calc(100% - 44px);
+  margin: 0 22px;
+}
+
+body.kids-edition .studio-complete {
+  margin: 24px 21px 0;
+  padding: 28px 22px;
+  border: 2.5px solid #173b62;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .big-check {
+  width: 84px;
+  height: 84px;
+  border: 2.5px solid #173b62;
+  background: linear-gradient(135deg, #ffe66f, #ffb13c);
+  color: #173b62;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .studio-complete p {
+  color: #496a87;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- 知多少答題 ---------- */
+body.kids-edition .quiz-progress {
+  gap: 8px;
+  padding: 12px 23px 0;
+}
+
+body.kids-edition .quiz-progress span {
+  height: 11px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+}
+
+body.kids-edition .quiz-progress span.is-on,
+body.kids-edition .quiz-progress span.is-current {
+  background: linear-gradient(90deg, #ffe05a, #ffb13c);
+}
+
+body.kids-edition .clue-card {
+  margin: 17px 20px 0;
+  padding: 20px;
+  min-height: 141px;
+  border: 2.5px solid #173b62;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #56d1f5 0%, #27a4e8 100%);
+  color: #fff;
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .clue-card .eyebrow {
+  color: #fff4a3;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+body.kids-edition .clue-text {
+  max-width: 315px;
+  margin-top: 10px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.65;
+  letter-spacing: .3px;
+  text-shadow: 0 2px 0 rgba(12, 90, 138, .22);
+}
+
+body.kids-edition .clue-watermark {
+  color: rgba(255, 255, 255, .20);
+}
+
+body.kids-edition .quiz-meta {
+  padding: 19px 24px 0;
+}
+
+body.kids-edition .quiz-meta .eyebrow {
+  color: #b95300;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+body.kids-edition .question-title {
+  margin: 8px 24px 0;
+  color: #173b62;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .5px;
+  text-shadow: 0 2px 0 #fff;
+}
+
+body.kids-edition .options {
+  gap: 12px;
+  padding: 17px 20px 0;
+}
+
+body.kids-edition .option {
+  gap: 13px;
+  min-height: 62px;
+  padding: 9px 14px 9px 11px;
+  border: 2.5px solid #173b62;
+  border-radius: 22px;
+  background: #fff;
+  color: #173b62;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #173b62;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+
+body.kids-edition .option:not(:disabled):hover {
+  border-color: #173b62;
+  background: #fffbe0;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .option:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #173b62;
+}
+
+body.kids-edition .option-letter {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  border: 2px solid #173b62;
+  border-radius: 50%;
+  background: #ffe05a;
+  color: #173b62;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body.kids-edition .option-text {
+  line-height: 1.45;
+}
+
+body.kids-edition .option-mark {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  background: #ffb23e;
+  color: #fff;
+}
+
+body.kids-edition .option-mark .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.7;
+}
+
+body.kids-edition .option.is-selected {
+  border: 2.5px solid #173b62;
+  background: #fff3b5;
+  box-shadow: 0 4px 0 #ffac3d;
+}
+
+body.kids-edition .option.is-selected .option-letter {
+  background: #ffa62e;
+  color: #fff;
+}
+
+body.kids-edition .option.is-correct {
+  border-color: #173b62;
+  background: #d9f9e9;
+  color: #125e46;
+  box-shadow: 0 4px 0 #25b78d;
+}
+
+body.kids-edition .option.is-correct .option-letter {
+  border-color: #173b62;
+  background: #24b88d;
+  color: #fff;
+}
+
+body.kids-edition .option.is-correct .option-mark { background: #24b88d; }
+
+body.kids-edition .option.is-wrong {
+  border-color: #173b62;
+  background: #ffe2df;
+  color: #982d34;
+  box-shadow: 0 4px 0 #ff7b7b;
+}
+
+body.kids-edition .option.is-wrong .option-letter {
+  border-color: #173b62;
+  background: #ff6b6b;
+  color: #fff;
+}
+
+body.kids-edition .option.is-wrong .option-mark { background: #ff6b6b; }
+body.kids-edition .option.is-muted { opacity: .58; }
+
+body.kids-edition .hint-box {
+  gap: 9px;
+  margin: 15px 23px 0;
+  padding: 12px 14px;
+  border: 2.5px dashed #e4a020;
+  border-radius: 20px;
+  background: #fff3b0;
+  color: #5b4500;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.kids-edition .hint-label {
+  color: #a45e00;
+  font-weight: 800;
+}
+
+body.kids-edition .hint-label .icon {
+  width: 16px;
+  height: 16px;
+}
+
+body.kids-edition .quiz-feedback {
+  margin: 15px 23px 0;
+  padding: 15px 16px;
+  border: 2.5px solid #173b62;
+  border-radius: 22px;
+  line-height: 1.6;
+}
+
+body.kids-edition .quiz-feedback.is-correct {
+  background: #d9f9e9;
+  color: #125e46;
+  box-shadow: 0 4px 0 #25b78d;
+}
+
+body.kids-edition .quiz-feedback.is-wrong {
+  background: #ffe2df;
+  color: #8a2a30;
+  box-shadow: 0 4px 0 #ff7b7b;
+}
+
+body.kids-edition .feedback-head {
+  gap: 7px;
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+body.kids-edition .feedback-head .icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.6;
+}
+
+body.kids-edition .quiz-feedback p {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.62;
+}
+
+body.kids-edition .quiz-foot {
+  padding: 18px 20px 25px;
+}
+
+body.kids-edition .quiz-note {
+  margin-bottom: 12px;
+  color: #5d7791;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+body.kids-edition .quiz-foot .btn {
+  min-height: 57px;
+}
+
+/* ---------- 修復小遊戲 ---------- */
+body.kids-edition .repair-head {
+  padding: 3px 20px 0;
+}
+
+body.kids-edition .repair-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px 3px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #ffe05a;
+  color: #5b3300;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .repair-head h1 {
+  margin-top: 9px;
+  color: #173b62;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-shadow: 0 3px 0 #fff;
+}
+
+body.kids-edition .repair-head p:last-child {
+  margin-top: 8px;
+  color: #2d5a80;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .1px;
+  line-height: 1.6;
+}
+
+body.kids-edition .arena {
+  max-width: 360px;
+  height: 348px;
+}
+
+body.kids-edition .arena:before {
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(circle, rgba(255, 255, 255, .96) 0%, rgba(224, 250, 255, .84) 44%, rgba(224, 250, 255, 0) 72%);
+}
+
+body.kids-edition .arena:after {
+  width: 278px;
+  height: 278px;
+  border: 3px dashed rgba(255, 178, 46, .75);
+}
+
+body.kids-edition .arena > .artifact-svg {
+  max-height: 326px;
+  filter: drop-shadow(0 12px 0 rgba(23, 59, 98, .12)) drop-shadow(0 18px 16px rgba(30, 102, 142, .28));
+}
+
+body.kids-edition .paint-zone {
+  fill: rgba(255, 255, 255, .10);
+  fill-opacity: .40;
+  stroke: #ffbe2e;
+  stroke-width: 3;
+}
+
+body.kids-edition .paint-zone.drop-hover {
+  fill: rgba(255, 255, 255, .45);
+  fill-opacity: .72;
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+body.kids-edition .paint-zone:focus-visible {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+body.kids-edition .arena-note {
+  margin: 0 auto 4px;
+  padding: 6px 14px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+  color: #173b62;
+  font-size: 10.8px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(23, 59, 98, .28);
+}
+
+body.kids-edition .arena-note.success {
+  border-color: #173b62;
+  background: #d9f9e9;
+  color: #0f6148;
+  box-shadow: 0 3px 0 #25b78d;
+}
+
+body.kids-edition .arena-note.warn {
+  border-color: #173b62;
+  background: #ffe2df;
+  color: #8a2a30;
+  box-shadow: 0 3px 0 #ff7b7b;
+}
+
+body.kids-edition .repair-body {
+  gap: 12px;
+  padding: 8px 20px 26px;
+}
+
+body.kids-edition .tray-wrap { gap: 9px; }
+
+body.kids-edition .tray-label {
+  color: #315b7a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+
+body.kids-edition .paint-tray { gap: 8px; }
+
+body.kids-edition .paint-chip {
+  min-width: 73px;
+  min-height: 54px;
+  gap: 7px;
+  padding: 0 10px;
+  border: 2.5px solid #173b62;
+  border-radius: 18px;
+  background: #fff;
+  color: #173b62;
+  font-size: 12.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #173b62;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+
+body.kids-edition .paint-chip .swatch {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border: 2px solid #173b62;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px 3px rgba(0, 0, 0, .16);
+}
+
+body.kids-edition .paint-chip.is-selected {
+  border-color: #173b62;
+  background: #fff2a8;
+  box-shadow: 0 4px 0 #ffa62e;
+  transform: translateY(-1px);
+}
+
+body.kids-edition .paint-chip.is-used {
+  opacity: .42;
+  box-shadow: 0 4px 0 #8fa0b3;
+  border-color: #667b91;
+}
+
+body.kids-edition .chip-check {
+  right: -5px;
+  top: -6px;
+  width: 21px;
+  height: 21px;
+  background: #ffe05a;
+  color: #173b62;
+  border: 2px solid #173b62;
+}
+
+body.kids-edition .chip-check .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.6;
+}
+
+body.kids-edition .piece-tray {
+  gap: 8px;
+  max-width: 334px;
+}
+
+body.kids-edition .piece-btn {
+  min-height: 76px;
+  padding: 4px;
+  border: 2.5px solid #173b62;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 0 #173b62;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+
+body.kids-edition .piece-btn .piece-art {
+  height: 62px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 42%, #3b8ea2 0%, #174360 70%);
+}
+
+body.kids-edition .piece-btn.is-selected {
+  border-color: #173b62;
+  background: #fff2a8;
+  box-shadow: 0 4px 0 #ffa62e;
+  transform: translateY(-1px);
+}
+
+body.kids-edition .piece-btn.is-used {
+  opacity: .38;
+  box-shadow: 0 4px 0 #8fa0b3;
+  border-color: #667b91;
+}
+
+body.kids-edition .puzzle-board-frame {
+  border: 3px solid #173b62;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 38%, #235d78 0%, #123c59 62%, #0d2c45 100%);
+  box-shadow: 0 5px 0 #173b62, 0 14px 22px rgba(20, 80, 118, .24);
+}
+
+body.kids-edition .puzzle-shape {
+  fill: rgba(255, 255, 255, .08);
+}
+
+body.kids-edition .puzzle-outline {
+  stroke: rgba(255, 224, 107, .86);
+  stroke-width: 2px;
+  stroke-dasharray: 7 5;
+}
+
+body.kids-edition .place-slot.drop-hover .puzzle-shape {
+  fill: rgba(255, 224, 90, .32);
+}
+
+body.kids-edition .place-slot.drop-hover .puzzle-outline {
+  stroke: #fff;
+  stroke-width: 2.8px;
+  stroke-dasharray: none;
+}
+
+body.kids-edition .place-slot:focus-visible .puzzle-outline {
+  stroke: #fff;
+  stroke-width: 2.8px;
+  stroke-dasharray: none;
+}
+
+body.kids-edition .repair-progress > span:first-child {
+  color: #2f5777;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body.kids-edition .repair-progress .progress-segs span {
+  height: 10px;
+  border: 1.5px solid #b8d6e8;
+  background: #fff;
+}
+
+body.kids-edition .repair-progress .progress-segs span.is-on {
+  border-color: #173b62;
+  background: linear-gradient(90deg, #ffe05a, #ffa63d);
+}
+
+body.kids-edition .repair-progress b {
+  color: #b95300;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+body.kids-edition .repair-credit {
+  color: #52708c;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+body.kids-edition .repair-complete {
+  gap: 14px;
+  margin-top: 4px;
+  padding: 15px 16px;
+  border: 2.5px solid #173b62;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .done-check {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #173b62;
+  background: linear-gradient(135deg, #ffe66f, #ffb13c);
+  color: #173b62;
+}
+
+body.kids-edition .done-check .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.6;
+}
+
+body.kids-edition .repair-complete h2 {
+  margin-bottom: 4px;
+  color: #173b62;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+body.kids-edition .repair-complete p {
+  color: #496b87;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+body.kids-edition .real-photo--repair {
+  margin-top: 3px;
+  padding: 14px;
+  border: 2.5px solid #173b62;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .real-photo--repair .real-photo__head {
+  color: #b95300;
+  font-weight: 800;
+}
+
+body.kids-edition .real-photo--repair .real-photo__head:after {
+  background: #ffd18a;
+  height: 2px;
+}
+
+body.kids-edition .real-photo--repair .real-photo__media {
+  border: 2px solid #173b62;
+  box-shadow: 0 4px 0 rgba(23, 59, 98, .16);
+}
+
+body.kids-edition .real-photo--repair .real-photo__caption {
+  color: #173b62;
+  font-weight: 800;
+}
+
+body.kids-edition .real-photo--repair .real-photo__note {
+  color: #496a86;
+}
+
+body.kids-edition .real-photo--repair .real-photo__credit {
+  color: #6f8498;
+}
+
+body.kids-edition .real-photo--repair .real-photo__credit a {
+  color: #a55b00;
+  font-weight: 700;
+}
+
+/* ---------- 文物圖鑑 ---------- */
+body.kids-edition .done-banner {
+  gap: 8px;
+  padding-top: 12px;
+}
+
+body.kids-edition .done-tick {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #173b62;
+  background: #37d4b0;
+  color: #fff;
+  box-shadow: 0 2px 0 #173b62;
+}
+
+body.kids-edition .done-tick .icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.8;
+}
+
+body.kids-edition .done-banner > span:last-child {
+  color: #0e8a72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+body.kids-edition .codex-card {
+  margin: 12px 20px 0;
+  border: 2.5px solid #173b62;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 6px 0 #173b62;
+}
+
+body.kids-edition .codex-head {
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 2.5px solid #173b62;
+  background: linear-gradient(135deg, #ffe66f 0%, #ffb13c 100%);
+  color: #173b62;
+}
+
+body.kids-edition .artifact-frame {
+  width: 114px;
+  height: 150px;
+  flex: 0 0 114px;
+  border: 2.5px solid #173b62;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #c1f3ff 0%, #fff3b2 100%);
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .artifact-frame .artifact-svg {
+  filter: drop-shadow(0 5px 0 rgba(23, 59, 98, .13));
+}
+
+body.kids-edition .codex-titles .eyebrow {
+  color: #805000;
+  font-weight: 800;
+}
+
+body.kids-edition .codex-titles h1 {
+  margin-top: 6px;
+  color: #173b62;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .5);
+}
+
+body.kids-edition .tags {
+  gap: 6px;
+  margin-top: 10px;
+}
+
+body.kids-edition .tags span {
+  padding: 4px 8px;
+  border: 1.5px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+  color: #6a4b00;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body.kids-edition .codex-body {
+  padding: 16px 17px 17px;
+}
+
+body.kids-edition .subhead {
+  gap: 8px;
+  margin-bottom: 9px;
+  color: #b95300;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+body.kids-edition .subhead:after {
+  height: 2px;
+  background: #ffd18a;
+}
+
+body.kids-edition .facts {
+  margin: 0;
+  padding: 0;
+}
+
+body.kids-edition .facts li {
+  margin-bottom: 7px;
+  padding-left: 20px;
+  color: #23415f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.68;
+  letter-spacing: .1px;
+}
+
+body.kids-edition .facts li:before {
+  content: "★";
+  top: 1px;
+  left: 0;
+  color: #ff9f43;
+  font-size: 12px;
+}
+
+body.kids-edition .facts strong {
+  color: #cf4638;
+  font-weight: 800;
+}
+
+body.kids-edition .today-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 2px dashed #f0b335;
+  border-radius: 19px;
+  background: #fff3b0;
+}
+
+body.kids-edition .today-box.hk-box {
+  margin-top: 9px;
+  border-color: #69c8b5;
+  background: #ddf9ef;
+}
+
+body.kids-edition .today-label {
+  gap: 6px;
+  color: #9a5600;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+body.kids-edition .today-label .icon {
+  width: 15px;
+  height: 15px;
+}
+
+body.kids-edition .hk-box .today-label {
+  color: #116f5f;
+}
+
+body.kids-edition .today-box p:last-child {
+  margin-top: 4px;
+  color: #36536c;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.62;
+}
+
+body.kids-edition .source {
+  margin-top: 8px;
+  color: #72869a;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+body.kids-edition .real-photo {
+  margin-bottom: 16px;
+}
+
+body.kids-edition .real-photo__head {
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #b95300;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+body.kids-edition .real-photo__head .icon {
+  width: 16px;
+  height: 16px;
+}
+
+body.kids-edition .real-photo__head:after {
+  height: 2px;
+  background: #ffd18a;
+}
+
+body.kids-edition .real-photo__media {
+  border: 2.5px solid #173b62;
+  border-radius: 20px;
+  background: #173b62;
+  box-shadow: 0 4px 0 rgba(23, 59, 98, .18);
+}
+
+body.kids-edition .real-photo__caption {
+  margin-top: 9px;
+  color: #173b62;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+body.kids-edition .real-photo__note {
+  color: #486886;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+body.kids-edition .real-photo__credit {
+  color: #72869a;
+  font-size: 10.5px;
+}
+
+body.kids-edition .real-photo__credit a {
+  color: #a55b00;
+  font-weight: 700;
+}
+
+body.kids-edition .codex-foot {
+  gap: 11px;
+  padding: 16px 20px 26px;
+}
+
+body.kids-edition .collected-note {
+  color: #617c95;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body.kids-edition .codex-foot .btn {
+  min-height: 55px;
+}
+
+/* ---------- 我的時空護照 ---------- */
+body.kids-edition .passport-head {
+  padding: 14px 22px 0;
+}
+
+body.kids-edition .passport-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px 4px;
+  border: 2px solid #173b62;
+  border-radius: 999px;
+  background: #fff;
+  color: #b95300;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .passport-head h1 {
+  margin-top: 12px;
+  color: #173b62;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 0 3px 0 #fff;
+}
+
+body.kids-edition .passport-head p:last-child {
+  margin-top: 8px;
+  color: #214d70;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1.6;
+}
+
+body.kids-edition .stats {
+  gap: 12px;
+  margin: 18px 21px 0;
+}
+
+body.kids-edition .stat {
+  flex: 1;
+  padding: 14px;
+  border: 2.5px solid #173b62;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .stat-n {
+  color: #e75545;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: .5px;
+}
+
+body.kids-edition .stat-n small {
+  color: #3f6687;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.kids-edition .stat-l {
+  margin-top: 7px;
+  color: #4c6b85;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+body.kids-edition .passport-strip {
+  margin: 19px 21px 0;
+  padding: 15px 13px 13px;
+  border: 2.5px solid #173b62;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .strip-top {
+  margin-bottom: 11px;
+  padding: 0 2px;
+}
+
+body.kids-edition .strip-top span {
+  color: #173b62;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+body.kids-edition .strip-top em {
+  color: #7188a0;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+body.kids-edition .nodes {
+  padding: 0 3px;
+}
+
+body.kids-edition .nodes:before {
+  left: 30px;
+  right: 30px;
+  top: 26px;
+  border-top: 3px dotted #ffbe5c;
+}
+
+body.kids-edition .pass-node {
+  width: 54px;
+  gap: 4px;
+  color: #173b62;
+}
+
+body.kids-edition .pass-circle {
+  width: 51px;
+  height: 51px;
+  border: 2.5px solid #173b62;
+  background: #eaf4fb;
+  color: #7d96ae;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+body.kids-edition .pass-node.is-done .pass-circle {
+  border-color: #173b62;
+  background: linear-gradient(135deg, #ffe36d, #ffb13c);
+  color: #173b62;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .pass-node.is-current .pass-circle {
+  border-color: #173b62;
+  background: #d8f8ff;
+  color: #173b62;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .pass-state {
+  color: #6d859c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+body.kids-edition .pass-node.is-done .pass-state { color: #b95300; }
+body.kids-edition .pass-node.is-current .pass-state { color: #0c7e94; }
+
+body.kids-edition .pass-sub {
+  margin-top: -2px;
+  color: #8da1b5;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+body.kids-edition .pass-node.is-done .pass-sub { color: #7a6335; }
+body.kids-edition .pass-node.is-current .pass-sub { color: #567694; }
+
+body.kids-edition .recent-card {
+  gap: 13px;
+  width: calc(100% - 42px);
+  margin: 19px 21px 0;
+  padding: 14px;
+  border: 2.5px solid #173b62;
+  border-radius: 24px;
+  background: #fff;
+  color: #173b62;
+  box-shadow: 0 5px 0 #173b62;
+}
+
+body.kids-edition .recent-card:hover {
+  border-color: #173b62;
+  background: #fffbe0;
+}
+
+body.kids-edition .recent-stamp {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border: 2px solid #173b62;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffe36d, #ffb13c);
+  color: #173b62;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .recent-label {
+  color: #758b9f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+body.kids-edition .recent-name {
+  color: #173b62;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+body.kids-edition .recent-tag {
+  padding: 3px 8px;
+  background: #e3f9f1;
+  color: #0f7668;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+body.kids-edition .recent-chev {
+  color: #416784;
+}
+
+body.kids-edition .recent-chev .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.6;
+}
+
+body.kids-edition .recent-empty {
+  gap: 10px;
+  margin: 19px 21px 0;
+  padding: 16px;
+  border: 2.5px dashed #173b62;
+  border-radius: 24px;
+  background: #fff;
+  color: #315574;
+}
+
+body.kids-edition .recent-empty-icon {
+  width: 38px;
+  height: 38px;
+  background: #ffe9a8;
+  color: #c26a16;
+}
+
+body.kids-edition .recent-empty strong {
+  color: #173b62;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+body.kids-edition .recent-empty p {
+  color: #527392;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.kids-edition .recent-empty .text-button {
+  color: #b95300;
+  background: #fff0b0;
+}
+
+body.kids-edition .passport-quote {
+  margin: 18px 26px 0;
+  color: #315574;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: .3px;
+}
+
+body.kids-edition .passport-foot {
+  padding: 19px 21px 20px;
+}
+
+body.kids-edition .passport-foot .btn {
+  min-height: 56px;
+}
+
+body.kids-edition .share-hint {
+  color: #527392;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+body.kids-edition .passport-tools {
+  color: #5f7b95;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+body.kids-edition .passport-tools .text-link {
+  color: #345a7e;
+  font-size: 11px;
+}
+
+/* ---------- 對話框、分享卡、提示 ---------- */
+body.kids-edition dialog.modal {
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(15, 53, 86, .42);
+}
+
+body.kids-edition dialog.modal::backdrop {
+  background: rgba(12, 52, 83, .58);
+  backdrop-filter: blur(4px);
+}
+
+body.kids-edition .modal-inner {
+  padding: 20px 18px 21px;
+  border: 3px solid #173b62;
+  border-radius: 28px;
+  background: #fff;
+  color: #173b62;
+  box-shadow: 0 7px 0 #173b62;
+}
+
+body.kids-edition .modal-eyebrow {
+  color: #b95300;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+body.kids-edition .modal h2 {
+  color: #173b62;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+body.kids-edition .modal-close {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #173b62;
+  background: #ffe9a8;
+  color: #173b62;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .modal-close .icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.5;
+}
+
+body.kids-edition .share-preview {
+  margin-top: 15px;
+  border: 2.5px solid #173b62;
+  border-radius: 20px;
+  background: #bff1ff;
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .share-privacy {
+  margin-top: 11px;
+  color: #527392;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+body.kids-edition .share-privacy .icon {
+  width: 15px;
+  height: 15px;
+}
+
+body.kids-edition .share-status {
+  color: #b95300;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+body.kids-edition .modal-actions {
+  gap: 10px;
+  margin-top: 12px;
+}
+
+body.kids-edition .modal .btn {
+  min-height: 51px;
+  font-size: 15px;
+  border-radius: 999px;
+}
+
+body.kids-edition .modal .btn-gold {
+  box-shadow: 0 4px 0 #173b62;
+}
+
+body.kids-edition .modal .btn-outline,
+body.kids-edition .modal .btn-ghost {
+  color: #173b62;
+  border: 2px solid #173b62;
+  box-shadow: 0 3px 0 #173b62;
+}
+
+body.kids-edition .modal .btn-outline { background: #fff; }
+body.kids-edition .modal .btn-ghost { background: #eaf7ff; }
+
+body.kids-edition .modal .btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+body.kids-edition .reset-text {
+  color: #365b7b;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.68;
+}
+
+body.kids-edition .toast {
+  bottom: 94px;
+  max-width: min(86vw, 420px);
+  padding: 11px 18px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #173b62;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-shadow: 0 8px 20px rgba(15, 58, 93, .32);
+}
+
+/* ---------- 拖放 ---------- */
+body.kids-edition .drag-ghost {
+  filter: drop-shadow(0 10px 10px rgba(23, 59, 98, .36));
+  transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
+}
+
+/* ---------- 細小螢幕 ---------- */
+@media (max-width: 380px) {
+  body.kids-edition .home-ring {
+    width: 178px;
+    height: 178px;
+  }
+
+  body.kids-edition .home-hero h1 {
+    font-size: 35px;
+  }
+
+  body.kids-edition .home-sub {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  body.kids-edition .home-tag {
+    font-size: 12px;
+  }
+
+  body.kids-edition .app-bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  body.kids-edition .brand {
+    gap: 6px;
+    padding-right: 9px;
+    font-size: 14px;
+  }
+
+  body.kids-edition .edition-badge {
+    padding: 2px 6px 1px;
+    font-size: 9.5px;
+  }
+
+  body.kids-edition .page-head {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  body.kids-edition .page-head h1 {
+    font-size: 27px;
+  }
+
+  body.kids-edition .passport-head h1 {
+    font-size: 28px;
+  }
+
+  body.kids-edition .repair-head h1 {
+    font-size: 24px;
+  }
+
+  body.kids-edition .clue-text {
+    font-size: 17px;
+  }
+
+  body.kids-edition .question-title {
+    font-size: 22px;
+  }
+
+  body.kids-edition .era-card {
+    gap: 9px;
+    padding: 10px 10px;
+  }
+
+  body.kids-edition .stamp {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+    font-size: 20px;
+  }
+
+  body.kids-edition .era-name {
+    font-size: 15.5px;
+  }
+
+  body.kids-edition .era-sub {
+    font-size: 10.8px;
+  }
+
+  body.kids-edition .stat {
+    padding: 12px;
+  }
+
+  body.kids-edition .stat-n {
+    font-size: 29px;
+  }
+
+  body.kids-edition .stat-l {
+    font-size: 10.5px;
+  }
+
+  body.kids-edition .pass-circle {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  body.kids-edition .pass-node {
+    width: 47px;
+  }
+
+  body.kids-edition .nodes:before {
+    left: 26px;
+    right: 26px;
+    top: 23px;
+  }
+
+  body.kids-edition .paint-chip {
+    min-width: 65px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  body.kids-edition .piece-btn {
+    min-height: 70px;
+  }
+
+  body.kids-edition .piece-btn .piece-art {
+    height: 56px;
+  }
+
+  body.kids-edition .arena {
+    height: 326px;
+  }
+
+  body.kids-edition .stats {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.kids-edition .home-ring svg {
+    animation: none;
+  }
+}
